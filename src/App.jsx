@@ -105,8 +105,8 @@ function Hero() {
   const slots = ["10:30 ص", "12:00 م", "1:30 م", "5:00 م", "7:30 م"];
 
   return (
-    <section className="pb-4 pt-12 md:pb-8 md:pt-16">
-      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1.15fr_0.85fr]">
+    <section className="pt-12 md:pt-16">
+      <div className="mx-auto grid max-w-6xl items-stretch gap-10 px-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <p className="mb-4 inline-block rounded-full bg-clinic-50 px-4 py-1.5 text-sm font-bold text-clinic-700">
             الفيوم، شارع الحرية
@@ -142,7 +142,7 @@ function Hero() {
           </ul>
         </div>
 
-        <aside className="rounded-2xl border border-sand-200 bg-white p-6 shadow-card">
+        <aside className="flex flex-col rounded-2xl border border-sand-200 bg-white p-6 shadow-card">
           <h2 className="text-lg font-bold text-clinic-900">أقرب المواعيد</h2>
           <p className="mt-1 text-sm text-clinic-900/60">المواعيد المتاحة تتحدث كل يوم الساعة 8 صباحًا.</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ function Hero() {
 
 function Services() {
   return (
-    <section id="services" className="scroll-mt-24 py-12 md:py-16">
+    <section id="services" className="scroll-mt-24 pb-12 pt-10 md:pb-16 md:pt-14">
       <div className="mx-auto max-w-6xl px-5">
         <div className="mb-8 max-w-xl">
           <h2 className="text-3xl font-extrabold text-clinic-900">الخدمات</h2>

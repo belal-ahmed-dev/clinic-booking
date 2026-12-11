@@ -17,6 +17,19 @@ function isFriday(value) {
   return new Date(value + "T12:00:00").getDay() === 5;
 }
 
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+function normalisePhone(value) {
+  const latin = value.replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)));
+  let digits = latin.replace(/[^\d+]/g, "");
+
+  if (digits.startsWith("+20")) digits = "0" + digits.slice(3);
+  else if (digits.startsWith("0020")) digits = "0" + digits.slice(4);
+  else if (digits.startsWith("20") && digits.length === 12) digits = "0" + digits.slice(2);
+
+  return digits;
+}
+
 function validate(values) {
   const errors = {};
 
@@ -24,7 +37,7 @@ function validate(values) {
     errors.name = "اكتب الاسم بالكامل، 3 حروف على الأقل.";
   }
 
-  if (!/^01[0125][0-9]{8}$/.test(values.phone)) {
+  if (!/^01[0125][0-9]{8}$/.test(normalisePhone(values.phone))) {
     errors.phone = "رقم الموبايل لازم يبدأ بـ010 أو 011 أو 012 أو 015 ويكون 11 رقم.";
   }
 
@@ -54,7 +67,7 @@ export default function BookingForm() {
     const lines = [
       "طلب حجز موعد",
       `الاسم: ${booking.name}`,
-      `الموبايل: ${booking.phone}`,
+      `الموبايل: ${normalisePhone(booking.phone)}`,
       `الخدمة: ${booking.service}`,
       `اليوم: ${formatDate(booking.date)}`,
       `الفترة: ${booking.period}`
@@ -145,7 +158,7 @@ export default function BookingForm() {
                 placeholder="01xxxxxxxxx"
                 className={`field-input ${errors.phone ? "border-red-600 bg-red-50/40" : ""}`}
                 value={values.phone}
-                onChange={(event) => update("phone", event.target.value.replace(/[^\d]/g, "").slice(0, 11))}
+                onChange={(event) => update("phone", event.target.value.slice(0, 20))}
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={errors.phone ? "phone-error" : undefined}
               />
@@ -253,7 +266,7 @@ export default function BookingForm() {
                 <dl className="mt-3 space-y-2.5 text-sm">
                   {[
                     ["الاسم", booking.name],
-                    ["الموبايل", booking.phone],
+                    ["الموبايل", normalisePhone(booking.phone)],
                     ["الخدمة", booking.service],
                     ["اليوم", formatDate(booking.date)],
                     ["الفترة", booking.period]
