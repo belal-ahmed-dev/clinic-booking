@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand-50 text-clinic-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-clinic-500;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 text-base font-bold transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-clinic-600 text-white hover:bg-clinic-700;
+  }
+
+  .btn-ghost {
+    @apply btn border border-clinic-600 text-clinic-700 hover:bg-clinic-50;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-bold text-clinic-900;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-sand-200 bg-sand-50 px-3.5 py-3 text-base text-clinic-900
+      placeholder:text-clinic-900/40 focus:border-clinic-500 focus:bg-white focus:outline-none
+      focus:ring-4 focus:ring-clinic-500/15;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-red-700;
+  }
+}
