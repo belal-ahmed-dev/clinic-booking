@@ -105,7 +105,7 @@ function Hero() {
   const slots = ["10:30 ص", "12:00 م", "1:30 م", "5:00 م", "7:30 م"];
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="pb-4 pt-12 md:pb-8 md:pt-16">
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <p className="mb-4 inline-block rounded-full bg-clinic-50 px-4 py-1.5 text-sm font-bold text-clinic-700">
